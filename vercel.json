@@ -1,0 +1,10 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/portfolio-infographic.html",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
+}
