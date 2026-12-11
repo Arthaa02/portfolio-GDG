@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1200, initial-scale=1.0" />
+  <title>Portfolio GDG — Galih Artha Ditha | Mobile Development & Cyber Security</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --g-blue: #4285F4;
+      --g-blue-dark: #1967D2;
+      --g-blue-soft: #E8F0FE;
+      --g-blue-border: #C2D7FC;
+
+      --g-red: #EA4335;
+      --g-red-dark: #C5221F;
+      --g-red-soft: #FCE8E6;
+      --g-red-border: #FAD2CF;
+
+      --g-yellow: #FBBC04;
+      --g-yellow-dark: #B06000;
+      --g-yellow-soft: #FEF7E0;
+      --g-yellow-border: #FDE293;
+
+      --g-green: #34A853;
+      --g-green-dark: #137333;
+      --g-green-soft: #E6F4EA;
+      --g-green-border: #CEEAD6;
+
+      --ink-900: #0F172A;
+      --ink-700: #334155;
+      --ink-600: #475569;
+      --ink-500: #64748B;
+      --ink-400: #94A3B8;
+
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --border: #E2E8F0;
+      --border-soft: #EEF2F6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html, body {
+      width: 1200px;
+      margin: 0 auto;
+      background: var(--bg-page);
+      color: var(--ink-900);
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+      font-size: 0.89em;
+      font-weight: 600;
+      background: #F1F5F9;
+      color: #0F172A;
+      padding: 1px 5px;
+      border-radius: 5px;
+      border: 1px solid #E2E8F0;
+    }
+
+    em {
+      font-style: italic;
+      padding-right: 2px;
+    }
+
+    /* Poster Canvas */
+    .poster {
+      width: 1200px;
+      background:
+        radial-gradient(circle at 6% 4%, rgba(66, 133, 244, 0.07) 0%, transparent 28%),
+        radial-gradient(circle at 95% 6%, rgba(234, 67, 53, 0.06) 0%, transparent 25%),
+        radial-gradient(circle at 92% 55%, rgba(251, 188, 4, 0.06) 0%, transparent 28%),
+        radial-gradient(circle at 8% 82%, rgba(52, 168, 83, 0.06) 0%, transparent 26%),
+        var(--bg-page);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .poster::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Top Google 4-Color Ribbon */
+    .google-ribbon {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: 8px;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+    }
+    .google-ribbon span:nth-child(1) { background: var(--g-blue); }
+    .google-ribbon span:nth-child(2) { background: var(--g-red); }
+    .google-ribbon span:nth-child(3) { background: var(--g-yellow); }
+    .google-ribbon span:nth-child(4) { background: var(--g-green); }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      padding: 34px 44px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Common Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 6px 24px -6px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.03);
+    }
+
+    /* ==================== HERO HEADER ==================== */
+    .hero {
+      padding: 30px 34px;
+      display: grid;
+      grid-template-columns: 1.48fr 1fr;
+      gap: 28px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(66, 133, 244, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .gdg-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-700);
+    }
+
+    .gdg-dots {
+      display: inline-flex;
+      gap: 4px;
+    }
+    .gdg-dots i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .track-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .track-pill.mobile {
+      background: var(--g-blue-soft);
+      color: var(--g-blue-dark);
+      border: 1px solid var(--g-blue-border);
+    }
+    .track-pill.security {
+      background: var(--g-red-soft);
+      color: var(--g-red-dark);
+      border: 1px solid var(--g-red-border);
+    }
+
+    .hero-name {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: var(--ink-900);
+      margin-bottom: 6px;
+    }
+
+    .hero-edu {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--g-blue-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-edu span.sep {
+      color: var(--ink-400);
+    }
+
+    .hero-desc {
+      font-size: 13.5px;
+      color: var(--ink-600);
+      line-height: 1.62;
+      margin-bottom: 18px;
+      max-width: 600px;
+    }
+    .hero-desc strong {
+      color: var(--ink-900);
+      font-weight: 700;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.8px;
+      font-weight: 600;
+      color: var(--ink-700);
+    }
+    .contact-item svg {
+      width: 14px;
+      height: 14px;
+      color: var(--ink-500);
+      flex-shrink: 0;
+    }
+
+    /* Right Hero Bento KPIs */
+    .hero-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .kpi-tile {
+      border-radius: 16px;
+      padding: 15px 16px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-tile::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3.5px;
+    }
+    .kpi-tile.blue::before { background: var(--g-blue); }
+    .kpi-tile.red::before { background: var(--g-red); }
+    .kpi-tile.yellow::before { background: var(--g-yellow); }
+    .kpi-tile.green::before { background: var(--g-green); }
+
+    .kpi-val {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--ink-900);
+      margin-bottom: 4px;
+    }
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-700);
+      margin-bottom: 2px;
+    }
+    .kpi-sub {
+      font-size: 10.5px;
+      color: var(--ink-500);
+      line-height: 1.3;
+    }
+
+    /* ==================== TRACK ALIGNMENT STRIP ==================== */
+    .track-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .track-box {
+      padding: 16px 20px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .track-box.mobile {
+      border-left: 4px solid var(--g-blue);
+      background: linear-gradient(135deg, #FFFFFF 0%, #F5F9FF 100%);
+    }
+    .track-box.security {
+      border-left: 4px solid var(--g-red);
+      background: linear-gradient(135deg, #FFFFFF 0%, #FFF7F6 100%);
+    }
+
+    .track-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .track-box.mobile .track-icon {
+      background: var(--g-blue-soft);
+      color: var(--g-blue-dark);
+    }
+    .track-box.security .track-icon {
+      background: var(--g-red-soft);
+      color: var(--g-red-dark);
+    }
+
+    .track-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+    .track-box.mobile .track-title { color: var(--g-blue-dark); }
+    .track-box.security .track-title { color: var(--g-red-dark); }
+
+    .track-text {
+      font-size: 12px;
+      color: var(--ink-600);
+      line-height: 1.5;
+    }
+    .track-text strong { color: var(--ink-900); }
+
+    /* ==================== SECTION DIVIDER ==================== */
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+    }
+    .section-heading-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--g-blue-dark);
+      background: var(--g-blue-soft);
+      border: 1px solid var(--g-blue-border);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink-900);
+    }
+    .section-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-500);
+    }
+
+    /* ==================== PROJECT CARDS ==================== */
+    .project-card {
+      padding: 26px 28px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-accent-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+    }
+    .accent-telintern { background: linear-gradient(90deg, var(--g-red) 0%, var(--g-blue) 100%); }
+    .accent-stickman { background: linear-gradient(90deg, var(--g-blue) 0%, var(--g-yellow) 100%); }
+    .accent-digger { background: linear-gradient(90deg, var(--g-green) 0%, var(--g-yellow) 100%); }
+
+    .project-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .proj-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .proj-num {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      letter-spacing: 0.06em;
+    }
+    .num-red { background: var(--g-red-soft); color: var(--g-red-dark); border: 1px solid var(--g-red-border); }
+    .num-blue { background: var(--g-blue-soft); color: var(--g-blue-dark); border: 1px solid var(--g-blue-border); }
+    .num-green { background: var(--g-green-soft); color: var(--g-green-dark); border: 1px solid var(--g-green-border); }
+
+    .proj-category {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-500);
+    }
+
+    .proj-title {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink-900);
+      line-height: 1.2;
+    }
+    .proj-subtitle {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-500);
+      margin-top: 2px;
+    }
+
+    .proj-meta-pills {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-700);
+    }
+
+    .repo-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-500);
+    }
+
+    /* Project Body Grids */
+    .project-grid-right-visual {
+      display: grid;
+      grid-template-columns: 1.38fr 0.92fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .project-grid-left-visual {
+      display: grid;
+      grid-template-columns: 0.94fr 1.36fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .proj-summary {
+      font-size: 13px;
+      color: var(--ink-600);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+    .proj-summary strong {
+      color: var(--ink-900);
+    }
+
+    /* Mini Metrics Row inside Project */
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .mini-stat {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      text-align: center;
+    }
+    .mini-stat-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink-900);
+      line-height: 1.15;
+    }
+    .mini-stat-lbl {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--ink-500);
+      margin-top: 2px;
+    }
+
+    /* Feature Bullet List */
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .feature-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 12.2px;
+      color: var(--ink-600);
+      line-height: 1.5;
+    }
+    .feature-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .dot-red { background: var(--g-red-soft); color: var(--g-red-dark); }
+    .dot-blue { background: var(--g-blue-soft); color: var(--g-blue-dark); }
+    .dot-green { background: var(--g-green-soft); color: var(--g-green-dark); }
+    .dot-yellow { background: var(--g-yellow-soft); color: var(--g-yellow-dark); }
+
+    .feature-item strong {
+      color: var(--ink-900);
+      font-weight: 700;
+    }
+
+    /* Security Flow Box inside TelIntern */
+    .flow-diagram-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .flow-caption {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-500);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Tech Stack Footer Row */
+    .tech-row {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 5.5px;
+      margin-top: 15px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+      align-items: center;
+    }
+    .tech-label {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-400);
+      margin-right: 2px;
+      flex-shrink: 0;
+    }
+    .chip {
+      font-size: 10.2px;
+      font-weight: 700;
+      padding: 3.5px 8.5px;
+      border-radius: 7px;
+      background: #F1F5F9;
+      color: var(--ink-700);
+      border: 1px solid #E2E8F0;
+      white-space: nowrap;
+    }
+    .chip.hl-red { background: var(--g-red-soft); color: var(--g-red-dark); border-color: var(--g-red-border); }
+    .chip.hl-blue { background: var(--g-blue-soft); color: var(--g-blue-dark); border-color: var(--g-blue-border); }
+    .chip.hl-green { background: var(--g-green-soft); color: var(--g-green-dark); border-color: var(--g-green-border); }
+    .chip.hl-yellow { background: var(--g-yellow-soft); color: var(--g-yellow-dark); border-color: var(--g-yellow-border); }
+
+    /* Visual Showcase Frames */
+    .visual-stage {
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: #0F172A;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .visual-stage.light-stage {
+      background: linear-gradient(155deg, #F1F5F9 0%, #E2E8F0 100%);
+      border-color: #CBD5E1;
+    }
+
+    .stage-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .stage-dots {
+      display: flex;
+      gap: 5px;
+    }
+    .stage-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    .stage-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* ==================== ENGINEERING IMPACT SUMMARY ==================== */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      gap: 20px;
+    }
+
+    .analytics-card {
+      padding: 22px 24px;
+    }
+    .analytics-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink-900);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .analytics-sub {
+      font-size: 11.5px;
+      color: var(--ink-500);
+      margin-bottom: 14px;
+    }
+
+    .stacked-bar {
+      height: 16px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      gap: 3px;
+      background: #F1F5F9;
+      margin-bottom: 14px;
+    }
+    .stacked-bar span { height: 100%; display: block; border-radius: 4px; }
+
+    .bar-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .legend-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+    .legend-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--ink-700);
+    }
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .legend-right {
+      font-size: 11.5px;
+      color: var(--ink-600);
+      font-weight: 600;
+    }
+
+    /* Competency Matrix Table */
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+    .matrix-table th {
+      text-align: left;
+      padding: 8px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-500);
+      border-bottom: 1.5px solid var(--border);
+    }
+    .matrix-table th.center, .matrix-table td.center {
+      text-align: center;
+    }
+    .matrix-table td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border-soft);
+      color: var(--ink-700);
+      font-weight: 600;
+    }
+    .matrix-table tr:last-child td {
+      border-bottom: none;
+    }
+    .badge-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* ==================== FOOTER ==================== */
+    .footer {
+      padding: 18px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #0F172A;
+      color: #E2E8F0;
+      border-radius: 18px;
+    }
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .footer-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--g-blue), var(--g-green));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+    }
+    .footer-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    .footer-meta {
+      font-size: 11px;
+      color: #94A3B8;
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 11px;
+      color: #CBD5E1;
+    }
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #94A3B8;
+    }
+
+    @page {
+      size: 1200px 2988px;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        width: 1200px;
+        height: 2988px;
+        margin: 0;
+        padding: 0;
+        background: var(--bg-page);
+      }
+      .poster {
+        min-height: 2988px;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="poster" id="poster-root">
+    <!-- Top Google 4-Color Ribbon -->
+    <div class="google-ribbon">
+      <span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="container">
+      <!-- ==================== 1. HERO HEADER ==================== -->
+      <section class="card hero">
+        <div>
+          <div class="hero-badges">
+            <span class="gdg-pill">
+              <span class="gdg-dots">
+                <i style="background:#4285F4"></i>
+                <i style="background:#EA4335"></i>
+                <i style="background:#FBBC04"></i>
+                <i style="background:#34A853"></i>
+              </span>
+              GDG Portfolio Infographic · 2026
+            </span>
+            <span class="track-pill mobile">Mobile Development</span>
+            <span class="track-pill security">Cyber Security</span>
+          </div>
+
+          <h1 class="hero-name">Galih Artha Ditha</h1>
+          <div class="hero-edu">
+            <span>Mahasiswa Teknik Informatika · Universitas Sriwijaya</span>
+            <span class="sep">•</span>
+            <span class="mono" style="font-size:12.5px; color:#475569;">Angkatan 2025</span>
+          </div>
+
+          <p class="hero-desc">
+            Merancang &amp; mengembangkan aplikasi <strong>mobile-first</strong>, sistem <strong>autentikasi &amp; verifikasi keamanan berlapis</strong>, serta <strong>real-time interactive engine</strong> berbasis ekosistem TypeScript modern — seluruh proyek pada portofolio ini dibangun secara iteratif bersama <strong>Google Antigravity</strong>.
+          </p>
+
+          <div class="contact-row">
+            <span class="contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              galihartha02@gmail.com
+            </span>
+            <span class="contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              github.com/Arthaa02
+            </span>
+            <span class="contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              in/galih-artha-ditha
+            </span>
+            <span class="contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              Palembang, ID
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-kpi-grid">
+          <div class="kpi-tile blue">
+            <div class="kpi-val mono">03</div>
+            <div class="kpi-label">Flagship Projects</div>
+            <div class="kpi-sub">TelIntern · Stickman · Deep Digger</div>
+          </div>
+          <div class="kpi-tile red">
+            <div class="kpi-val mono">3-Layer</div>
+            <div class="kpi-label">Security Verification</div>
+            <div class="kpi-sub">128-D Face AI · Haversine GPS · QR</div>
+          </div>
+          <div class="kpi-tile yellow">
+            <div class="kpi-val mono">38.5K+</div>
+            <div class="kpi-label">Lines of Source Code</div>
+            <div class="kpi-sub">122 modular files · 16 SQL migrations</div>
+          </div>
+          <div class="kpi-tile green">
+            <div class="kpi-val mono">100%</div>
+            <div class="kpi-label">TypeScript &amp; Responsive</div>
+            <div class="kpi-sub">Mobile-first UX &amp; offline-ready loops</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. GDG TRACK ALIGNMENT ==================== -->
+      <section class="track-strip">
+        <div class="track-box mobile">
+          <div class="track-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+          </div>
+          <div>
+            <div class="track-title">Mobile Development Alignment</div>
+            <p class="track-text">
+              Fokus pada <strong>Mobile-First UX</strong> (navigasi <code>BottomNav</code> ala native), integrasi sensor perangkat (<strong>Camera Scanner &amp; High-Accuracy GPS</strong>), arsitektur <strong>Offline Idle Sync</strong> berbasis delta timestamp, serta rendering <strong>90Hz+ Adaptive Loop</strong> yang ringan di berbagai ukuran layar.
+            </p>
+          </div>
+        </div>
+
+        <div class="track-box security">
+          <div class="track-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <div>
+            <div class="track-title">Cyber Security Alignment</div>
+            <p class="track-text">
+              Menerapkan <strong>Privacy-Preserving On-Device Biometrics</strong>, <strong>Anti-Spoofing Geofencing</strong>, autentikasi <strong>Bcrypt + JWT RBAC + SSR Middleware</strong>, integritas database (unique constraint &amp; audit trail), serta disiplin <strong>Zero-Dependency Runtime</strong> untuk meminimalkan attack surface.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION HEADING ==================== -->
+      <div class="section-heading">
+        <div class="section-heading-left">
+          <span class="section-tag">Antigravity Showcase</span>
+          <h2 class="section-title">Selected Engineering Projects</h2>
+        </div>
+        <span class="section-sub">3 Proyek Pilihan · Verifikasi Kode Sumber Aktual</span>
+      </div>
+
+      <!-- ==================== 3. PROJECT 01 — TELINTERN (ABSENSI TELKOM) ==================== -->
+      <article class="card project-card">
+        <div class="project-accent-bar accent-telintern"></div>
+
+        <div class="project-header">
+          <div>
+            <div class="proj-eyebrow">
+              <span class="proj-num num-red mono">PROJECT 01</span>
+              <span class="proj-category">Mobile-First Web App · Biometric &amp; Geofence Security</span>
+            </div>
+            <h3 class="proj-title">TelIntern — Sistem Absensi Magang Telkom Indonesia</h3>
+            <p class="proj-subtitle">Full-Stack Attendance &amp; Mentor Monitoring Platform dengan Verifikasi Multi-Faktor</p>
+          </div>
+          <div class="proj-meta-pills">
+            <span class="stat-pill mono">78 Modules · 8,891 LOC · 16 SQL Migrations</span>
+            <span class="repo-pill mono">Next.js 16 App Router + Supabase PostgreSQL</span>
+          </div>
+        </div>
+
+        <div class="project-grid-right-visual">
+          <!-- Left: Architecture + Security Breakdown -->
+          <div>
+            <p class="proj-summary">
+              Aplikasi absensi magang real-time berdesain <strong>mobile-first</strong> untuk peserta magang dan mentor <strong>Telkom Indonesia</strong>. Menggabungkan pemindaian kamera QR, verifikasi biometrik wajah langsung di perangkat, validasi radius kantor berbasis GPS, dan panel monitoring admin yang aman.
+            </p>
+
+            <!-- 4-Stage Security Pipeline SVG -->
+            <div class="flow-diagram-box">
+              <div class="flow-caption">
+                <span>Multi-Layer Verification &amp; Security Flow</span>
+                <span class="mono" style="color:#137333;">&lt; 3s End-to-End Check-In</span>
+              </div>
+              <svg viewBox="0 0 600 76" width="100%" height="76" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8" />
+                  </marker>
+                </defs>
+                <!-- Step 1 -->
+                <rect x="2" y="8" width="128" height="60" rx="10" fill="#FFFFFF" stroke="#C2D7FC" stroke-width="1.5"/>
+                <rect x="2" y="8" width="128" height="6" rx="3" fill="#4285F4"/>
+                <text x="66" y="32" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="800" fill="#0F172A">1. QR Scanner</text>
+                <text x="66" y="47" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#1967D2">@zxing/browser</text>
+                <text x="66" y="59" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" fill="#64748B">Server Token Check</text>
+                <line x1="133" y1="38" x2="152" y2="38" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+                <!-- Step 2 -->
+                <rect x="157" y="8" width="130" height="60" rx="10" fill="#FFFFFF" stroke="#FAD2CF" stroke-width="1.5"/>
+                <rect x="157" y="8" width="130" height="6" rx="3" fill="#EA4335"/>
+                <text x="222" y="32" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="800" fill="#0F172A">2. GPS Geofence</text>
+                <text x="222" y="47" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#C5221F">Haversine + ≤100m</text>
+                <text x="222" y="59" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" fill="#64748B">Auto WFA Rabu (WIB)</text>
+                <line x1="290" y1="38" x2="309" y2="38" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+                <!-- Step 3 -->
+                <rect x="314" y="8" width="130" height="60" rx="10" fill="#FFFFFF" stroke="#FDE293" stroke-width="1.5"/>
+                <rect x="314" y="8" width="130" height="6" rx="3" fill="#FBBC04"/>
+                <text x="379" y="32" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="800" fill="#0F172A">3. Face Biometric</text>
+                <text x="379" y="47" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#B06000">128-D Vec &lt; 0.52</text>
+                <text x="379" y="59" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" fill="#64748B">On-Device AI Match</text>
+                <line x1="447" y1="38" x2="466" y2="38" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+                <!-- Step 4 -->
+                <rect x="471" y="8" width="127" height="60" rx="10" fill="#FFFFFF" stroke="#CEEAD6" stroke-width="1.5"/>
+                <rect x="471" y="8" width="127" height="6" rx="3" fill="#34A853"/>
+                <text x="534" y="32" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="800" fill="#0F172A">4. Guarded Commit</text>
+                <text x="534" y="47" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#137333">JWT · RBAC · Audit</text>
+                <text x="534" y="59" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" fill="#64748B">Unique 1/Day + PDF</text>
+              </svg>
+            </div>
+
+            <div class="feature-list">
+              <div class="feature-item">
+                <span class="feature-dot dot-red">01</span>
+                <span><strong>On-Device Biometric Face AI:</strong> Menggunakan <code>@vladmandic/face-api</code> (TinyFaceDetector + 68 Landmarks + FaceRecognitionNet) untuk mencocokkan vektor 128-dimensi (Euclidean &lt; 0.52) secara lokal di browser demi menjaga privasi video pengguna.</span>
+              </div>
+              <div class="feature-item">
+                <span class="feature-dot dot-blue">02</span>
+                <span><strong>Precision GPS Geofencing &amp; WFA Policy:</strong> Mengunci sinyal GPS akurasi tinggi (<code>watchPosition</code> ≤ 30m), validasi jarak formula <em>Haversine</em> terhadap radius kantor, serta otomasi logika <em>Work From Anywhere</em> setiap hari Rabu (WIB).</span>
+              </div>
+              <div class="feature-item">
+                <span class="feature-dot dot-yellow">03</span>
+                <span><strong>Layered Auth, RBAC &amp; Audit Trail:</strong> Hashing <code>bcrypt</code> (10 rounds), <code>JWT</code> 8-jam, Supabase SSR session middleware, pemisahan hak akses Admin/Mentor/Intern, pencegahan duplikasi absensi harian (<code>23505</code>), dan <em>soft-delete audit</em>.</span>
+              </div>
+              <div class="feature-item">
+                <span class="feature-dot dot-green">04</span>
+                <span><strong>Mobile-First Interface &amp; PDF Recap:</strong> Dirancang dengan <code>BottomNav</code> 5-tab responsif, kamera scan real-time &lt; 3 detik, notifikasi langsung, serta dashboard rekap statistik &amp; ekspor PDF untuk mentor.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Authentic Mobile Phone UI Preview -->
+          <div class="visual-stage" style="background: linear-gradient(160deg, #0E1C2F 0%, #162B47 100%); border-color: #1E3A5F; align-items:center; justify-content:center; padding:18px 16px;">
+            <svg viewBox="0 0 340 400" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+              <!-- Subtle Glow -->
+              <circle cx="280" cy="60" r="110" fill="#EA4335" opacity="0.14"/>
+              <circle cx="60" cy="340" r="110" fill="#4285F4" opacity="0.14"/>
+
+              <!-- Phone Frame -->
+              <rect x="44" y="8" width="252" height="384" rx="30" fill="#0B1220" stroke="#334155" stroke-width="2.5"/>
+              <rect x="53" y="17" width="234" height="366" rx="23" fill="#F8FAFC"/>
+
+              <!-- Dynamic Notch -->
+              <rect x="134" y="24" width="72" height="14" rx="7" fill="#0F172A"/>
+
+              <!-- App Header -->
+              <rect x="53" y="17" width="234" height="72" rx="23" fill="#0F172A"/>
+              <rect x="53" y="64" width="234" height="25" fill="#0F172A"/>
+              <circle cx="76" cy="60" r="10" fill="#DC2626"/>
+              <text x="76" y="64" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="800" fill="#FFFFFF">T</text>
+              <text x="93" y="57" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF">TelIntern</text>
+              <text x="93" y="69" font-family="Plus Jakarta Sans, sans-serif" font-size="8.2" fill="#94A3B8">Telkom ID · Mobile Check-In</text>
+              <rect x="225" y="51" width="49" height="18" rx="9" fill="#064E3B" stroke="#10B981" stroke-width="0.8"/>
+              <circle cx="235" cy="60" r="2.8" fill="#34D399"/>
+              <text x="254" y="63" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="700" fill="#A7F3D0">LIVE</text>
+
+              <!-- Biometric Camera Viewport -->
+              <rect x="68" y="99" width="204" height="132" rx="14" fill="#0F172A"/>
+              <!-- Grid inside camera -->
+              <line x1="68" y1="143" x2="272" y2="143" stroke="#38BDF8" stroke-opacity="0.12"/>
+              <line x1="68" y1="187" x2="272" y2="187" stroke="#38BDF8" stroke-opacity="0.12"/>
+              <line x1="136" y1="99" x2="136" y2="231" stroke="#38BDF8" stroke-opacity="0.12"/>
+              <line x1="204" y1="99" x2="204" y2="231" stroke="#38BDF8" stroke-opacity="0.12"/>
+
+              <!-- Corner Scanner Brackets -->
+              <path d="M84 124 L84 112 L96 112" fill="none" stroke="#34A853" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M244 112 L256 112 L256 124" fill="none" stroke="#34A853" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M84 206 L84 218 L96 218" fill="none" stroke="#34A853" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M244 218 L256 218 L256 206" fill="none" stroke="#34A853" stroke-width="2.5" stroke-linecap="round"/>
+
+              <!-- Stylized Face + 68-Landmark Biometric Mesh -->
+              <ellipse cx="170" cy="158" rx="28" ry="35" fill="none" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <!-- Eyes, Nose, Jaw Landmark Dots -->
+              <g fill="#34D399">
+                <circle cx="158" cy="150" r="2.2"/><circle cx="182" cy="150" r="2.2"/>
+                <circle cx="170" cy="160" r="2"/><circle cx="161" cy="173" r="1.8"/><circle cx="170" cy="175" r="1.8"/><circle cx="179" cy="173" r="1.8"/>
+                <circle cx="147" cy="156" r="1.6"/><circle cx="193" cy="156" r="1.6"/>
+                <circle cx="153" cy="180" r="1.6"/><circle cx="187" cy="180" r="1.6"/>
+                <circle cx="170" cy="191" r="2"/>
+              </g>
+              <path d="M147 156 L158 150 L170 160 L182 150 L193 156 M158 150 L182 150 M153 180 L170 191 L187 180 M161 173 L170 175 L179 173" fill="none" stroke="#34D399" stroke-width="0.9" opacity="0.7"/>
+
+              <!-- Scan Line -->
+              <line x1="130" y1="162" x2="210" y2="162" stroke="#34A853" stroke-width="1.6" opacity="0.8"/>
+
+              <!-- Face Match Chip -->
+              <rect x="82" y="205" width="176" height="20" rx="6" fill="#064E3B" fill-opacity="0.9"/>
+              <text x="170" y="218" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#6EE7B7">FACE MATCH · d=0.31 &lt; 0.52 ✓</text>
+
+              <!-- GPS & QR Status Cards -->
+              <rect x="68" y="241" width="204" height="36" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+              <circle cx="84" cy="259" r="9" fill="#E6F4EA"/>
+              <path d="M84 254a3.5 3.5 0 0 1 3.5 3.5c0 2.5-3.5 6-3.5 6s-3.5-3.5-3.5-6A3.5 3.5 0 0 1 84 254z" fill="#137333"/>
+              <text x="100" y="256" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="800" fill="#0F172A">GPS Geofence Validated</text>
+              <text x="100" y="269" font-family="JetBrains Mono, monospace" font-size="8.2" fill="#137333">14m from Office · Acc 11m</text>
+
+              <rect x="68" y="284" width="204" height="36" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+              <circle cx="84" cy="302" r="9" fill="#E8F0FE"/>
+              <rect x="79.5" y="297.5" width="9" height="9" rx="1.5" fill="none" stroke="#1967D2" stroke-width="1.5"/>
+              <text x="100" y="299" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="800" fill="#0F172A">QR Token + JWT Guard Active</text>
+              <text x="100" y="312" font-family="JetBrains Mono, monospace" font-size="8.2" fill="#1967D2">Check-In Verified · 08:02 WIB</text>
+
+              <!-- BottomNav Mobile Bar -->
+              <rect x="53" y="334" width="234" height="49" rx="0" fill="#FFFFFF" stroke="#E2E8F0"/>
+              <path d="M53 360 L53 383 Q53 383 76 383 L264 383 Q287 383 287 360 L287 334 L53 334 Z" fill="#FFFFFF"/>
+              <line x1="53" y1="334" x2="287" y2="334" stroke="#E2E8F0"/>
+              <!-- Nav Items -->
+              <text x="76" y="365" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" font-weight="700" fill="#64748B">Home</text>
+              <rect x="71" y="344" width="10" height="10" rx="2" fill="#CBD5E1"/>
+              <text x="120" y="365" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" font-weight="700" fill="#64748B">History</text>
+              <circle cx="120" cy="349" r="5" fill="#CBD5E1"/>
+              <!-- Center Primary Scan FAB -->
+              <rect x="152" y="339" width="36" height="32" rx="10" fill="#DC2626"/>
+              <rect x="163" y="348" width="14" height="14" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+              <text x="220" y="365" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" font-weight="700" fill="#64748B">Notifs</text>
+              <circle cx="220" cy="349" r="5" fill="#CBD5E1"/>
+              <circle cx="224" cy="345" r="2.3" fill="#EA4335"/>
+              <text x="262" y="365" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" font-weight="700" fill="#64748B">Profile</text>
+              <circle cx="262" cy="349" r="5" fill="#CBD5E1"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="tech-row">
+          <span class="tech-label">Stack</span>
+          <span class="chip hl-red">Next.js 16</span>
+          <span class="chip hl-blue">React 19</span>
+          <span class="chip hl-blue">TypeScript</span>
+          <span class="chip hl-green">Supabase RLS</span>
+          <span class="chip hl-red">@vladmandic/face-api</span>
+          <span class="chip hl-yellow">@zxing/browser QR</span>
+          <span class="chip hl-red">Bcrypt + JWT RBAC</span>
+          <span class="chip">Haversine GPS</span>
+          <span class="chip">Zod</span>
+          <span class="chip">Zustand</span>
+          <span class="chip">Tailwind CSS</span>
+        </div>
+      </article>
+
+      <!-- ==================== 4. PROJECT 02 — STICKMAN TOURNAMENT ARENA ==================== -->
+      <article class="card project-card">
+        <div class="project-accent-bar accent-stickman"></div>
+
+        <div class="project-header">
+          <div>
+            <div class="proj-eyebrow">
+              <span class="proj-num num-blue mono">PROJECT 02</span>
+              <span class="proj-category">Real-Time 2D Physics &amp; AI Engine · Zero-Dependency Architecture</span>
+            </div>
+            <h3 class="proj-title">Stickman Tournament Arena — AI Auto-Battler</h3>
+            <p class="proj-subtitle">Procedural Inverse Kinematics + Verlet Ragdoll Simulation &amp; Autonomous Tournament Engine</p>
+          </div>
+          <div class="proj-meta-pills">
+            <span class="stat-pill mono">18 Modules · 21,217 LOC · 0 Runtime Deps</span>
+            <span class="repo-pill mono">github.com/Arthaa02/stickman</span>
+          </div>
+        </div>
+
+        <div class="project-grid-left-visual">
+          <!-- Left: Authentic Arena 2D Canvas Clash Preview -->
+          <div class="visual-stage" style="background: #0B1120; border-color: #1E293B; padding: 14px;">
+            <div class="stage-topbar">
+              <div class="stage-dots">
+                <span style="background:#EA4335"></span>
+                <span style="background:#FBBC04"></span>
+                <span style="background:#34A853"></span>
+              </div>
+              <span class="stage-label mono" style="color:#94A3B8;">ARENA 960×540 · 90Hz+ SUB-STEP</span>
+              <span class="mono" style="font-size:9.5px; font-weight:700; color:#38BDF8; background:rgba(56,189,248,0.12); padding:2px 7px; border-radius:999px;">AI vs AI</span>
+            </div>
+
+            <svg viewBox="0 0 380 265" width="100%" xmlns="http://www.w3.org/2000/svg" style="border-radius:12px; background:#F8FAFC; border:1.5px solid #334155;">
+              <!-- Subtle Blueprint Grid in Classic White Arena -->
+              <defs>
+                <pattern id="arenaGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.8"/>
+                </pattern>
+              </defs>
+              <rect width="380" height="265" fill="url(#arenaGrid)"/>
+
+              <!-- Top HUD Bars -->
+              <rect x="12" y="10" width="142" height="32" rx="8" fill="#0F172A" fill-opacity="0.92"/>
+              <text x="20" y="23" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="800" fill="#60A5FA">LONG SWORD</text>
+              <text x="146" y="23" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8" fill="#E2E8F0">84%</text>
+              <rect x="20" y="28" width="126" height="6" rx="3" fill="#334155"/>
+              <rect x="20" y="28" width="106" height="6" rx="3" fill="#4285F4"/>
+
+              <rect x="164" y="12" width="52" height="26" rx="7" fill="#0F172A"/>
+              <text x="190" y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="800" fill="#FBBC04">R-64</text>
+              <text x="190" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#94A3B8">0.25x</text>
+
+              <rect x="226" y="10" width="142" height="32" rx="8" fill="#0F172A" fill-opacity="0.92"/>
+              <text x="234" y="23" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="800" fill="#F87171">SNIPER</text>
+              <text x="360" y="23" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8" fill="#E2E8F0">62%</text>
+              <rect x="234" y="28" width="126" height="6" rx="3" fill="#334155"/>
+              <rect x="256" y="28" width="104" height="6" rx="3" fill="#EA4335"/>
+
+              <!-- Arena Floor -->
+              <rect x="0" y="214" width="380" height="51" fill="#0F172A"/>
+              <line x1="0" y1="214" x2="380" y2="214" stroke="#4285F4" stroke-width="2.5"/>
+
+              <!-- Sniper Red Aiming Laser & Ricochet Spark -->
+              <line x1="274" y1="154" x2="152" y2="154" stroke="#EA4335" stroke-width="2.2" stroke-dasharray="6 3"/>
+              <line x1="152" y1="154" x2="112" y2="96" stroke="#FBBC04" stroke-width="2.2"/>
+              <!-- Parry Impact Starburst -->
+              <g transform="translate(152,154)">
+                <circle r="13" fill="#FBBC04" opacity="0.25"/>
+                <path d="M0 -15 L3 -4 L14 -7 L5 1 L13 11 L2 5 L-3 15 L-4 4 L-15 6 L-6 -2 L-12 -11 L-2 -5 Z" fill="#FBBC04" stroke="#EA4335" stroke-width="1"/>
+              </g>
+              <line x1="152" y1="138" x2="178" y2="96" stroke="#94A3B8" stroke-width="1" stroke-dasharray="2 2"/>
+              <rect x="140" y="76" width="84" height="18" rx="5" fill="#0F172A"/>
+              <text x="182" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="700" fill="#FBBC04">PARRY DEFLECT!</text>
+
+              <!-- Fighter A: Long Sword (Left) with visible 2-Bone IK joints -->
+              <g stroke="#0F172A" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <!-- Legs -->
+                <path d="M98 168 L84 191 L70 212"/>
+                <path d="M98 168 L116 189 L126 212"/>
+                <!-- Torso -->
+                <path d="M98 168 L108 134"/>
+                <!-- Arms -->
+                <path d="M108 134 L125 147 L141 151"/>
+                <path d="M108 134 L94 148 L88 161"/>
+              </g>
+              <!-- Head + Blue Scarf -->
+              <circle cx="111" cy="121" r="11" fill="#0F172A"/>
+              <path d="M104 131 Q82 126 67 136" fill="none" stroke="#4285F4" stroke-width="4" stroke-linecap="round"/>
+              <!-- Katana Blade -->
+              <line x1="138" y1="154" x2="162" y2="124" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="141" y1="150" x2="162" y2="124" stroke="#60A5FA" stroke-width="1.4"/>
+              <!-- IK Joint Highlights -->
+              <g fill="#4285F4" stroke="#FFFFFF" stroke-width="1">
+                <circle cx="98" cy="168" r="2.6"/><circle cx="108" cy="134" r="2.6"/>
+                <circle cx="125" cy="147" r="2.4"/><circle cx="84" cy="191" r="2.4"/><circle cx="116" cy="189" r="2.4"/>
+              </g>
+
+              <!-- Fighter B: Sniper (Right) -->
+              <g stroke="#1E293B" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <path d="M308 172 L292 192 L284 212"/>
+                <path d="M308 172 L326 193 L338 212"/>
+                <path d="M308 172 L302 138"/>
+                <path d="M302 138 L286 152 L274 155"/>
+                <path d="M302 138 L314 153 L296 155"/>
+              </g>
+              <circle cx="299" cy="125" r="11" fill="#1E293B"/>
+              <path d="M305 134 Q326 130 339 140" fill="none" stroke="#EA4335" stroke-width="4" stroke-linecap="round"/>
+              <!-- Sniper Rifle -->
+              <line x1="304" y1="154" x2="262" y2="154" stroke="#0F172A" stroke-width="4.2" stroke-linecap="round"/>
+              <rect x="278" y="148" width="12" height="4" rx="1" fill="#EA4335"/>
+              <!-- IK Joint Highlights -->
+              <g fill="#EA4335" stroke="#FFFFFF" stroke-width="1">
+                <circle cx="308" cy="172" r="2.6"/><circle cx="302" cy="138" r="2.6"/>
+                <circle cx="286" cy="152" r="2.4"/><circle cx="292" cy="192" r="2.4"/>
+              </g>
+
+              <!-- Telemetry Footer Strip inside Canvas -->
+              <text x="14" y="236" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#93C5FD">FSM: PARRY_STANCE → COUNTER_DASH</text>
+              <text x="14" y="252" font-family="JetBrains Mono, monospace" font-size="8" fill="#94A3B8">11-Node IK/Ragdoll · Procedural Web Audio SFX</text>
+              <rect x="284" y="227" width="84" height="24" rx="6" fill="#1E293B" stroke="#334155"/>
+              <text x="326" y="242" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#34D399">0 RUNTIME DEPS</text>
+            </svg>
+
+            <div style="margin-top:10px; background:#111B2E; border:1px solid #1E293B; border-radius:10px; padding:9px 11px;">
+              <div class="mono" style="font-size:8.8px; font-weight:700; color:#94A3B8; letter-spacing:0.06em; margin-bottom:6px; display:flex; justify-content:space-between;">
+                <span>PHYSICS COUNTER MATRIX</span>
+                <span style="color:#60A5FA;">64 ROSTER</span>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:nowrap;">
+                <span class="mono" style="font-size:8.6px; font-weight:700; color:#93C5FD; background:#1E293B; padding:3px 7px; border-radius:6px; flex:1; text-align:center;">Water × Fire</span>
+                <span class="mono" style="font-size:8.6px; font-weight:700; color:#FDE047; background:#1E293B; padding:3px 7px; border-radius:6px; flex:1; text-align:center;">Laser × Glass</span>
+                <span class="mono" style="font-size:8.6px; font-weight:700; color:#FCA5A5; background:#1E293B; padding:3px 7px; border-radius:6px; flex:1; text-align:center;">Chrono × Rocket</span>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:10.2px; color:#CBD5E1;">
+              <span class="mono">64/32/16 Bracket + 3v3 Relay</span>
+              <span class="mono" style="color:#FDE047;">Offline Canvas + IndexedDB</span>
+            </div>
+          </div>
+
+          <!-- Right: Engineering Breakdown -->
+          <div>
+            <p class="proj-summary">
+              Simulasi <strong>auto-battler 2D</strong> berbasis web (<strong>100% Pure AI vs AI Spectator</strong>) yang dirancang dari nol tanpa library fisika atau game engine pihak ketiga — membuktikan penguasaan komputasi real-time, arsitektur modular berskala besar (21K+ LOC), dan efisiensi runtime lintas perangkat.
+            </p>
+
+            <div class="mini-stats">
+              <div class="mini-stat">
+                <div class="mini-stat-val mono" style="color:#1967D2;">64</div>
+                <div class="mini-stat-lbl">Unique Fighters</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-val mono" style="color:#137333;">90Hz+</div>
+                <div class="mini-stat-lbl">Sub-Step Physics</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-val mono" style="color:#C5221F;">0</div>
+                <div class="mini-stat-lbl">Runtime Deps</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-val mono" style="color:#B06000;">11-Node</div>
+                <div class="mini-stat-lbl">IK + Ragdoll</div>
+              </div>
+            </div>
+
+            <div class="feature-list">
+              <div class="feature-item">
+                <span class="feature-dot dot-blue">01</span>
+                <span><strong>Hybrid 2-Bone IK &amp; Verlet Ragdoll:</strong> Membangun solver <em>Inverse Kinematics</em> &amp; constraint ragdoll 11-node kustom lengkap dengan kompensasi translasi (<code>shiftFighterSkeleton</code>) agar dash &amp; portal warp tetap presisi tanpa distorsi.</span>
+              </div>
+              <div class="feature-item">
+                <span class="feature-dot dot-yellow">02</span>
+                <span><strong>Perception-Driven Utility FSM AI:</strong> Modul <code>PerceptionEngine</code> &amp; <code>FighterAI</code> mengevaluasi lintasan proyektil, dinding kaca, jarak, serta kondisi kritis untuk mengeksekusi <em>parry</em>, <em>flank</em>, hingga <em>Comical Surrender</em>.</span>
+              </div>
+              <div class="feature-item">
+                <span class="feature-dot dot-red">03</span>
+                <span><strong>Zero-Dependency &amp; Offline Resilience:</strong> Zero runtime dependency mengurangi risiko <em>supply-chain vulnerability</em> &amp; ukuran bundle; didukung fallback grafis Canvas/SVG + synthesizer <code>Web Audio API</code> &amp; cache <code>IndexedDB</code> saat offline.</span>
+              </div>
+              <div class="feature-item">
+                <span class="feature-dot dot-green">04</span>
+                <span><strong>Adaptive Refresh &amp; Tournament Modes:</strong> Sub-stepping fisika adaptif berjalan mulus di layar mobile &amp; monitor 60Hz–144Hz+, mendukung kontrol kecepatan (0.25x–4x), bracket 64/32/16-fighter, dan <strong>3v3 Tour Relay</strong>.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tech-row">
+          <span class="tech-label">Stack</span>
+          <span class="chip hl-blue">TypeScript 5.7</span>
+          <span class="chip hl-blue">HTML5 Canvas 2D</span>
+          <span class="chip hl-yellow">2-Bone IK + Verlet Physics</span>
+          <span class="chip hl-yellow">Utility FSM AI</span>
+          <span class="chip hl-green">Web Audio Synthesizer</span>
+          <span class="chip hl-red">Zero Runtime Deps</span>
+          <span class="chip">IndexedDB Cache</span>
+          <span class="chip">Tailwind CSS v4</span>
+          <span class="chip">Vite 6</span>
+        </div>
+      </article>
+
+      <!-- ==================== 5. PROJECT 03 — DEEP DIGGER RPG ==================== -->
+      <article class="card project-card">
+        <div class="project-accent-bar accent-digger"></div>
+
+        <div class="project-header">
+          <div>
+            <div class="proj-eyebrow">
+              <span class="proj-num num-green mono">PROJECT 03</span>
+              <span class="proj-category">Mobile-Style Idle RPG Loop · Auditable Weighted RNG</span>
+            </div>
+            <h3 class="proj-title">Deep Digger RPG — 2D Mining &amp; Gacha Adventure</h3>
+            <p class="proj-subtitle">Subterranean Progression Engine dengan Offline Idle Catch-Up &amp; Transparent Loot Probability</p>
+          </div>
+          <div class="proj-meta-pills">
+            <span class="stat-pill mono">26 Modules · 8,462 LOC · React 19</span>
+            <span class="repo-pill mono">github.com/Arthaa02/digger</span>
+          </div>
+        </div>
+
+        <div class="project-grid-right-visual">
+          <!-- Left: Engineering Breakdown -->
+          <div>
+            <p class="proj-summary">
+              Game RPG tambang bawah tanah 2D berpola <strong>mobile idle-adventure</strong> yang memadukan progresi kedalaman multi-dunia, <strong>kalkulasi ekstraksi offline otomatis</strong>, dan sistem <strong>Gacha Shrine</strong> dengan distribusi probabilitas terverifikasi serta performa ringan berbasis SVG.
+            </p>
+
+            <div class="mini-stats">
+              <div class="mini-stat">
+                <div class="mini-stat-val mono" style="color:#137333;">4</div>
+                <div class="mini-stat-lbl">Prestige Worlds</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-val mono" style="color:#1967D2;">10</div>
+                <div class="mini-stat-lbl">Ore Tiers (10K m)</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-val mono" style="color:#B06000;">21</div>
+                <div class="mini-stat-lbl">Relics · Tomes · Cards</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-val mono" style="color:#C5221F;">8 Jam</div>
+                <div class="mini-stat-lbl">Offline Idle Cap</div>
+              </div>
+            </div>
+
+            <div class="feature-list">
+              <div class="feature-item">
+                <span class="feature-dot dot-green">01</span>
+                <span><strong>Custom <code>useMiningEngine</code> Architecture:</strong> Hook modular (2.113 baris) mengelola state penambangan, critical hit, buff <em>Overdrive</em>, <em>skill cooldown</em> (hotkey <code>[Q][W][E][Space]</code> + kontrol tap), dan persistensi <code>LocalStorage</code>.</span>
+              </div>
+              <div class="feature-item">
+                <span class="feature-dot dot-blue">02</span>
+                <span><strong>Mobile-Pattern Offline Idle Extraction:</strong> Menghitung progres tambang otomatis berdasarkan selisih timestamp saat aplikasi ditutup (batas 8 jam, filter perpindahan tab &lt; 10 detik) lalu menampilkannya via <em>Offline Summary Modal</em>.</span>
+              </div>
+              <div class="feature-item">
+                <span class="feature-dot dot-yellow">03</span>
+                <span><strong>Auditable Weighted RNG Loot System:</strong> 4 tier peti (<em>Common, Epic, Legend, Mythic</em>) dengan distribusi kumulatif transparan yang diaudit pengguna lewat <em>Drop Rates Modal</em> &amp; sistem konversi duplikat menjadi <em>Upgrade Shards</em>.</span>
+              </div>
+              <div class="feature-item">
+                <span class="feature-dot dot-red">04</span>
+                <span><strong>Lightweight SVG &amp; Procedural Retro Audio:</strong> Avatar miner, 10 tier ore, pickaxe, dan peti dirender sebagai komponen vektor SVG responsif tanpa bitmap berat, dipadu synthesizer audio retro Web Audio.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Subterranean Strata & Gacha Probability Preview -->
+          <div class="visual-stage" style="background: linear-gradient(160deg, #0F172A 0%, #17153B 100%); border-color: #312E81; padding: 15px;">
+            <div class="stage-topbar">
+              <div class="stage-dots">
+                <span style="background:#10B981"></span>
+                <span style="background:#F97316"></span>
+                <span style="background:#06B6D4"></span>
+                <span style="background:#C084FC"></span>
+              </div>
+              <span class="stage-label mono" style="color:#C4B5FD;">SECTOR 4 · VOID MANTLE</span>
+              <span class="mono" style="font-size:9.5px; font-weight:700; color:#34D399; background:rgba(16,185,129,0.14); padding:2px 7px; border-radius:999px;">IDLE ON</span>
+            </div>
+
+            <svg viewBox="0 0 360 278" width="100%" xmlns="http://www.w3.org/2000/svg">
+              <!-- Depth Strata Progress Ladder (Left Column) -->
+              <rect x="2" y="4" width="120" height="176" rx="12" fill="#0B1120" stroke="#334155"/>
+              <text x="14" y="23" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#94A3B8">4 PRESTIGE WORLDS</text>
+
+              <!-- World 1 -->
+              <circle cx="20" cy="46" r="5" fill="#10B981"/>
+              <line x1="20" y1="53" x2="20" y2="75" stroke="#334155" stroke-width="1.5"/>
+              <text x="31" y="44" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="700" fill="#E2E8F0">Sunlit Surface</text>
+              <text x="31" y="55" font-family="JetBrains Mono, monospace" font-size="7.8" fill="#10B981">1,000m · 1.0x Ore</text>
+
+              <!-- World 2 -->
+              <circle cx="20" cy="82" r="5" fill="#F97316"/>
+              <line x1="20" y1="89" x2="20" y2="111" stroke="#334155" stroke-width="1.5"/>
+              <text x="31" y="80" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="700" fill="#E2E8F0">Magma Core</text>
+              <text x="31" y="91" font-family="JetBrains Mono, monospace" font-size="7.8" fill="#FB923C">2,500m · 2.2x Ore</text>
+
+              <!-- World 3 -->
+              <circle cx="20" cy="118" r="5" fill="#06B6D4"/>
+              <line x1="20" y1="125" x2="20" y2="147" stroke="#334155" stroke-width="1.5"/>
+              <text x="31" y="116" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="700" fill="#E2E8F0">Cyber Abyss</text>
+              <text x="31" y="127" font-family="JetBrains Mono, monospace" font-size="7.8" fill="#22D3EE">5,000m · 4.8x Ore</text>
+
+              <!-- World 4 -->
+              <circle cx="20" cy="154" r="5.5" fill="#C084FC" stroke="#F5D0FE" stroke-width="1.5"/>
+              <text x="31" y="152" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="800" fill="#FFFFFF">Void Mantle</text>
+              <text x="31" y="163" font-family="JetBrains Mono, monospace" font-size="7.8" fill="#D8B4FE">10,000m · 10.6x</text>
+
+              <!-- Mining Shaft Active Ore Preview (Right Column) -->
+              <rect x="132" y="4" width="226" height="176" rx="12" fill="#0B1120" stroke="#4C1D95"/>
+              <circle cx="245" cy="84" r="52" fill="#A855F7" opacity="0.16"/>
+
+              <!-- Active Depth Badge -->
+              <rect x="144" y="14" width="84" height="18" rx="6" fill="#1E1B4B"/>
+              <text x="186" y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700" fill="#C4B5FD">DEPTH 940m</text>
+              <rect x="256" y="14" width="90" height="18" rx="6" fill="#422006"/>
+              <text x="301" y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700" fill="#FDE047">-1,420 CRIT!</text>
+
+              <!-- Glowing Void Crystal Ore Vector -->
+              <g transform="translate(245,86)">
+                <polygon points="0,-36 28,-16 22,26 0,36 -22,26 -28,-16" fill="#2E1065" stroke="#C084FC" stroke-width="2"/>
+                <polygon points="0,-36 28,-16 0,-4 -28,-16" fill="#7E22CE" opacity="0.85"/>
+                <polygon points="0,-4 28,-16 22,26 0,36" fill="#581C87" opacity="0.9"/>
+                <polygon points="0,-4 -28,-16 -22,26 0,36" fill="#9333EA" opacity="0.7"/>
+                <polygon points="-8,-14 6,-22 10,-6 -4,4" fill="#F5D0FE" opacity="0.45"/>
+                <!-- Crack lines -->
+                <path d="M-12 -6 L-2 2 L8 -8 M-2 2 L3 16" fill="none" stroke="#FEF08A" stroke-width="1.6" stroke-linecap="round"/>
+              </g>
+
+              <!-- Ore Label & HP Bar -->
+              <text x="144" y="146" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="800" fill="#FFFFFF">Void Crystal Ore</text>
+              <text x="346" y="146" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#D8B4FE">1,120 / 3,500 HP</text>
+              <rect x="144" y="154" width="202" height="8" rx="4" fill="#1E293B"/>
+              <rect x="144" y="154" width="68" height="8" rx="4" fill="#C084FC"/>
+              <text x="144" y="172" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#94A3B8">Hotkeys: [Q] Quake · [W] Pulse · [E] Overdrive</text>
+
+              <!-- Bottom Bar: Verifiable Mythic Gacha Drop Rates + Offline Sync -->
+              <rect x="2" y="190" width="356" height="84" rx="12" fill="#0B1120" stroke="#334155"/>
+              <text x="14" y="209" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#FDE047">MYTHIC CHEST · AUDITED WEIGHTED RNG</text>
+              <text x="346" y="209" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8" fill="#34D399">Σ = 100.0% Verified</text>
+
+              <!-- Stacked Probability Bar -->
+              <rect x="14" y="218" width="82" height="12" rx="4" fill="#A855F7"/>
+              <rect x="100" y="218" width="164" height="12" rx="4" fill="#FBBC04"/>
+              <rect x="268" y="218" width="78" height="12" rx="4" fill="#EF4444"/>
+
+              <text x="55" y="244" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#D8B4FE">EPIC 25%</text>
+              <text x="182" y="244" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#FDE047">LEGEND 50%</text>
+              <text x="307" y="244" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#FCA5A5">MYTHIC 25%</text>
+
+              <text x="14" y="264" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" fill="#94A3B8">Duplicate Protection → Auto-converted to Upgrade Shards · Offline Sync ≤ 8h Cap</text>
+            </svg>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:10.2px; color:#CBD5E1;">
+              <span class="mono">LocalStorage v2 · Auto-Drone</span>
+              <span class="mono" style="color:#34D399;">Procedural SVG + Web Audio</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tech-row">
+          <span class="tech-label">Stack</span>
+          <span class="chip hl-green">React 19</span>
+          <span class="chip hl-blue">TypeScript</span>
+          <span class="chip hl-green">Custom Mining Hook</span>
+          <span class="chip hl-yellow">Weighted RNG Engine</span>
+          <span class="chip hl-blue">Offline Idle Sync</span>
+          <span class="chip">SVG Game Art</span>
+          <span class="chip">Web Audio SFX</span>
+          <span class="chip">Tailwind CSS</span>
+          <span class="chip">Vite 8</span>
+        </div>
+      </article>
+
+      <!-- ==================== 6. CODEBASE & COMPETENCY SUMMARY ==================== -->
+      <section class="analytics-grid">
+        <!-- Left: Codebase Metrics Breakdown -->
+        <div class="card analytics-card">
+          <div class="analytics-title">
+            <span class="gdg-dots">
+              <i style="background:#4285F4"></i>
+              <i style="background:#EA4335"></i>
+              <i style="background:#34A853"></i>
+            </span>
+            Verified Codebase Footprint
+          </div>
+          <div class="analytics-sub">Distribusi 38.570 baris kode sumber &amp; 122 file modular (di luar <code>node_modules</code>)</div>
+
+          <div class="stacked-bar">
+            <span style="width:55.0%; background:var(--g-blue);"></span>
+            <span style="width:23.1%; background:var(--g-red);"></span>
+            <span style="width:21.9%; background:var(--g-green);"></span>
+          </div>
+
+          <div class="bar-legend">
+            <div class="legend-row">
+              <span class="legend-left"><span class="legend-swatch" style="background:var(--g-blue)"></span>Stickman Tournament Arena</span>
+              <span class="legend-right mono">21,217 LOC · 18 files (55.0%)</span>
+            </div>
+            <div class="legend-row">
+              <span class="legend-left"><span class="legend-swatch" style="background:var(--g-red)"></span>TelIntern (Absensi Telkom)</span>
+              <span class="legend-right mono">8,891 LOC · 78 files + 16 SQL (23.1%)</span>
+            </div>
+            <div class="legend-row">
+              <span class="legend-left"><span class="legend-swatch" style="background:var(--g-green)"></span>Deep Digger RPG</span>
+              <span class="legend-right mono">8,462 LOC · 26 files (21.9%)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Mobile Dev & Cyber Security Proof Matrix -->
+        <div class="card analytics-card">
+          <div class="analytics-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1967D2" stroke-width="2.4"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            GDG Track Competency Matrix
+          </div>
+          <div class="analytics-sub">Pemetaan kontribusi teknis tiap proyek terhadap divisi Mobile Dev &amp; Cyber Security</div>
+
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Project</th>
+                <th class="center">Mobile Dev Focus</th>
+                <th class="center">Security &amp; Integrity</th>
+                <th class="center">Architecture</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>TelIntern</strong></td>
+                <td class="center"><span class="badge-check" style="background:var(--g-blue-soft); color:var(--g-blue-dark);">BottomNav · Cam · GPS</span></td>
+                <td class="center"><span class="badge-check" style="background:var(--g-red-soft); color:var(--g-red-dark);">Face AI · JWT · RBAC</span></td>
+                <td class="center"><span class="badge-check" style="background:#F1F5F9; color:#334155;">Full-Stack SSR</span></td>
+              </tr>
+              <tr>
+                <td><strong>Stickman</strong></td>
+                <td class="center"><span class="badge-check" style="background:var(--g-blue-soft); color:var(--g-blue-dark);">90Hz+ Adaptive UI</span></td>
+                <td class="center"><span class="badge-check" style="background:var(--g-yellow-soft); color:var(--g-yellow-dark);">0 Runtime Deps</span></td>
+                <td class="center"><span class="badge-check" style="background:#F1F5F9; color:#334155;">IK/Verlet + FSM</span></td>
+              </tr>
+              <tr>
+                <td><strong>Deep Digger</strong></td>
+                <td class="center"><span class="badge-check" style="background:var(--g-green-soft); color:var(--g-green-dark);">Offline 8h Idle Loop</span></td>
+                <td class="center"><span class="badge-check" style="background:var(--g-yellow-soft); color:var(--g-yellow-dark);">Audited RNG Table</span></td>
+                <td class="center"><span class="badge-check" style="background:#F1F5F9; color:#334155;">Custom Hook</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== 7. FOOTER ==================== -->
+      <footer class="footer">
+        <div class="footer-left">
+          <div class="footer-avatar">GA</div>
+          <div>
+            <div class="footer-name">Galih Artha Ditha</div>
+            <div class="footer-meta">Informatics Engineering · Universitas Sriwijaya · Applying for GDG (Mobile Dev &amp; Cyber Security)</div>
+          </div>
+        </div>
+        <div class="footer-right">
+          <span class="mono" style="color:#E2E8F0;">Built with Antigravity</span>
+          <span class="gdg-dots">
+            <i style="background:#4285F4"></i>
+            <i style="background:#EA4335"></i>
+            <i style="background:#FBBC04"></i>
+            <i style="background:#34A853"></i>
+          </span>
+        </div>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>
