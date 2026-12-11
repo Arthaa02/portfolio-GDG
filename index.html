@@ -970,9 +970,88 @@
       stroke: #FBBC04;
     }
 
-    #telintern-phone-svg {
-      cursor: pointer;
+    .telintern-phone-wrap {
+      width: 100%;
+      max-width: 318px;
+      margin: 2px auto;
+      background: #0B1220;
+      border: 2.5px solid #334155;
+      border-radius: 26px;
+      padding: 8px;
+      box-shadow: 0 18px 38px -12px rgba(2, 6, 23, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      cursor: zoom-in;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
     }
+    .telintern-phone-wrap:hover {
+      transform: translateY(-2px) scale(1.01);
+      border-color: #60A5FA;
+    }
+    .telintern-phone-notch {
+      width: 64px;
+      height: 5px;
+      border-radius: 999px;
+      background: #1E293B;
+      margin: 1px auto 7px;
+    }
+    .telintern-phone-screen {
+      border-radius: 18px;
+      overflow: hidden;
+      background: #F8F9FB;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+    }
+    .telintern-phone-screen img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Clean Lightbox Modal for Real Screenshot Inspection (hidden until clicked) */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+      z-index: 1000;
+      cursor: zoom-out;
+    }
+    .lightbox.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .lightbox-card {
+      max-width: min(460px, 92vw);
+      background: #0B1220;
+      border: 2px solid #334155;
+      border-radius: 28px;
+      padding: 12px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+      transform: scale(0.94);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .lightbox.is-open .lightbox-card {
+      transform: scale(1);
+    }
+    .lightbox-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 18px;
+    }
+    .lightbox-caption {
+      text-align: center;
+      font-size: 11px;
+      color: #CBD5E1;
+      margin-top: 10px;
+      padding-bottom: 2px;
+    }
+
     #stickman-svg {
       cursor: pointer;
     }
@@ -1324,14 +1403,14 @@
     }
 
     @page {
-      size: 1200px 2988px;
+      size: 1200px 2957px;
       margin: 0;
     }
 
     @media print {
       html, body {
         width: 1200px;
-        height: 2988px;
+        height: 2957px;
         margin: 0;
         padding: 0;
         background: var(--bg-page);
@@ -1339,7 +1418,7 @@
       }
       .poster {
         width: 1200px;
-        min-height: 2988px;
+        min-height: 2957px;
         border-radius: 0;
         border: none;
         box-shadow: none;
@@ -1348,7 +1427,8 @@
         opacity: 1 !important;
         transform: none !important;
       }
-      .toast {
+      .toast,
+      .lightbox {
         display: none !important;
       }
     }
@@ -1569,95 +1649,32 @@
             </div>
           </div>
 
-          <!-- Right: Authentic Mobile Phone UI Preview -->
-          <div class="visual-stage" style="background: linear-gradient(160deg, #0E1C2F 0%, #162B47 100%); border-color: #1E3A5F; align-items:center; justify-content:center; padding:18px 16px;">
-            <svg id="telintern-phone-svg" viewBox="0 0 340 400" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" title="Klik layar HP untuk simulasi scan biometrik">
-              <!-- Subtle Glow -->
-              <circle cx="280" cy="60" r="110" fill="#EA4335" opacity="0.14"/>
-              <circle cx="60" cy="340" r="110" fill="#4285F4" opacity="0.14"/>
+          <!-- Right: Real Cropped Mobile Screenshot Showcase -->
+          <div class="visual-stage" style="background: linear-gradient(160deg, #0E1C2F 0%, #162B47 100%); border-color: #1E3A5F; padding: 14px 16px;">
+            <div class="stage-topbar">
+              <div class="stage-dots">
+                <span style="background:#EA4335"></span>
+                <span style="background:#FBBC04"></span>
+                <span style="background:#34A853"></span>
+              </div>
+              <span class="stage-label mono" style="color:#94A3B8;">TELINTERN · REAL MOBILE UI</span>
+              <span class="mono" style="font-size:9.5px; font-weight:700; color:#34D399; background:rgba(16,185,129,0.14); padding:2px 7px; border-radius:999px; display:inline-flex; align-items:center; gap:4px;">
+                <span id="live-dot-pulse" style="width:5px; height:5px; border-radius:50%; background:#34D399; display:inline-block;"></span>
+                LIVE
+              </span>
+            </div>
 
-              <!-- Phone Frame -->
-              <rect x="44" y="8" width="252" height="384" rx="30" fill="#0B1220" stroke="#334155" stroke-width="2.5"/>
-              <rect x="53" y="17" width="234" height="366" rx="23" fill="#F8FAFC"/>
+            <div class="telintern-phone-wrap" id="telintern-phone-trigger" role="button" tabindex="0" title="Klik untuk memperbesar dokumentasi aplikasi">
+              <div class="telintern-phone-notch"></div>
+              <div class="telintern-phone-screen">
+                <img src="./assets/telintern-preview.png" alt="Dokumentasi Aplikasi TelIntern — Dashboard Mobile &amp; GPS Geofencing PT. Telkom Indonesia (WITEL SUMSEL BABEL)" />
+              </div>
+            </div>
 
-              <!-- Dynamic Notch -->
-              <rect x="134" y="24" width="72" height="14" rx="7" fill="#0F172A"/>
-
-              <!-- App Header -->
-              <rect x="53" y="17" width="234" height="72" rx="23" fill="#0F172A"/>
-              <rect x="53" y="64" width="234" height="25" fill="#0F172A"/>
-              <circle cx="76" cy="60" r="10" fill="#DC2626"/>
-              <text x="76" y="64" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="800" fill="#FFFFFF">T</text>
-              <text x="93" y="57" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF">TelIntern</text>
-              <text x="93" y="69" font-family="Plus Jakarta Sans, sans-serif" font-size="8.2" fill="#94A3B8">Telkom ID · Mobile Check-In</text>
-              <rect x="225" y="51" width="49" height="18" rx="9" fill="#064E3B" stroke="#10B981" stroke-width="0.8"/>
-              <circle id="live-dot-pulse" cx="235" cy="60" r="2.8" fill="#34D399"/>
-              <text x="254" y="63" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="700" fill="#A7F3D0">LIVE</text>
-
-              <!-- Biometric Camera Viewport -->
-              <rect x="68" y="99" width="204" height="132" rx="14" fill="#0F172A"/>
-              <!-- Grid inside camera -->
-              <line x1="68" y1="143" x2="272" y2="143" stroke="#38BDF8" stroke-opacity="0.12"/>
-              <line x1="68" y1="187" x2="272" y2="187" stroke="#38BDF8" stroke-opacity="0.12"/>
-              <line x1="136" y1="99" x2="136" y2="231" stroke="#38BDF8" stroke-opacity="0.12"/>
-              <line x1="204" y1="99" x2="204" y2="231" stroke="#38BDF8" stroke-opacity="0.12"/>
-
-              <!-- Corner Scanner Brackets -->
-              <path d="M84 124 L84 112 L96 112" fill="none" stroke="#34A853" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M244 112 L256 112 L256 124" fill="none" stroke="#34A853" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M84 206 L84 218 L96 218" fill="none" stroke="#34A853" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M244 218 L256 218 L256 206" fill="none" stroke="#34A853" stroke-width="2.5" stroke-linecap="round"/>
-
-              <!-- Stylized Face + 68-Landmark Biometric Mesh -->
-              <ellipse cx="170" cy="158" rx="28" ry="35" fill="none" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="4 3"/>
-              <!-- Eyes, Nose, Jaw Landmark Dots -->
-              <g fill="#34D399">
-                <circle cx="158" cy="150" r="2.2"/><circle cx="182" cy="150" r="2.2"/>
-                <circle cx="170" cy="160" r="2"/><circle cx="161" cy="173" r="1.8"/><circle cx="170" cy="175" r="1.8"/><circle cx="179" cy="173" r="1.8"/>
-                <circle cx="147" cy="156" r="1.6"/><circle cx="193" cy="156" r="1.6"/>
-                <circle cx="153" cy="180" r="1.6"/><circle cx="187" cy="180" r="1.6"/>
-                <circle cx="170" cy="191" r="2"/>
-              </g>
-              <path d="M147 156 L158 150 L170 160 L182 150 L193 156 M158 150 L182 150 M153 180 L170 191 L187 180 M161 173 L170 175 L179 173" fill="none" stroke="#34D399" stroke-width="0.9" opacity="0.7"/>
-
-              <!-- Scan Line -->
-              <line id="biometric-scan-line" x1="130" y1="162" x2="210" y2="162" stroke="#34A853" stroke-width="1.6" opacity="0.8"/>
-
-              <!-- Face Match Chip -->
-              <rect id="phone-match-bg" x="82" y="205" width="176" height="20" rx="6" fill="#064E3B" fill-opacity="0.9"/>
-              <text id="phone-match-text" x="170" y="218" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#6EE7B7">FACE MATCH · d=0.31 &lt; 0.52 ✓</text>
-
-              <!-- GPS & QR Status Cards -->
-              <rect id="phone-gps-card" x="68" y="241" width="204" height="36" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
-              <circle cx="84" cy="259" r="9" fill="#E6F4EA"/>
-              <path d="M84 254a3.5 3.5 0 0 1 3.5 3.5c0 2.5-3.5 6-3.5 6s-3.5-3.5-3.5-6A3.5 3.5 0 0 1 84 254z" fill="#137333"/>
-              <text id="phone-gps-title" x="100" y="256" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="800" fill="#0F172A">GPS Geofence Validated</text>
-              <text id="phone-gps-sub" x="100" y="269" font-family="JetBrains Mono, monospace" font-size="8.2" fill="#137333">14m from Office · Acc 11m</text>
-
-              <rect id="phone-qr-card" x="68" y="284" width="204" height="36" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
-              <circle cx="84" cy="302" r="9" fill="#E8F0FE"/>
-              <rect x="79.5" y="297.5" width="9" height="9" rx="1.5" fill="none" stroke="#1967D2" stroke-width="1.5"/>
-              <text id="phone-qr-title" x="100" y="299" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="800" fill="#0F172A">QR Token + JWT Guard Active</text>
-              <text id="phone-qr-sub" x="100" y="312" font-family="JetBrains Mono, monospace" font-size="8.2" fill="#1967D2">Check-In Verified · 08:02 WIB</text>
-
-              <!-- BottomNav Mobile Bar -->
-              <rect x="53" y="334" width="234" height="49" rx="0" fill="#FFFFFF" stroke="#E2E8F0"/>
-              <path d="M53 360 L53 383 Q53 383 76 383 L264 383 Q287 383 287 360 L287 334 L53 334 Z" fill="#FFFFFF"/>
-              <line x1="53" y1="334" x2="287" y2="334" stroke="#E2E8F0"/>
-              <!-- Nav Items -->
-              <text x="76" y="365" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" font-weight="700" fill="#64748B">Home</text>
-              <rect x="71" y="344" width="10" height="10" rx="2" fill="#CBD5E1"/>
-              <text x="120" y="365" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" font-weight="700" fill="#64748B">History</text>
-              <circle cx="120" cy="349" r="5" fill="#CBD5E1"/>
-              <!-- Center Primary Scan FAB -->
-              <rect x="152" y="339" width="36" height="32" rx="10" fill="#DC2626"/>
-              <rect x="163" y="348" width="14" height="14" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
-              <text x="220" y="365" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" font-weight="700" fill="#64748B">Notifs</text>
-              <circle cx="220" cy="349" r="5" fill="#CBD5E1"/>
-              <circle cx="224" cy="345" r="2.3" fill="#EA4335"/>
-              <text x="262" y="365" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" font-weight="700" fill="#64748B">Profile</text>
-              <circle cx="262" cy="349" r="5" fill="#CBD5E1"/>
-            </svg>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:10px; color:#CBD5E1; gap:8px;">
+              <span id="telintern-stage-status" class="mono" style="color:#E2E8F0;">PT. Telkom · WITEL SUMSEL BABEL</span>
+              <span id="telintern-stage-badge" class="mono" style="color:#34D399;">GPS Geofence · BottomNav</span>
+            </div>
           </div>
         </div>
 
@@ -2157,6 +2174,13 @@
     </div>
   </main>
 
+  <div class="lightbox" id="telintern-lightbox" role="dialog" aria-modal="true" aria-label="Dokumentasi TelIntern">
+    <div class="lightbox-card">
+      <img src="./assets/telintern-preview.png" alt="Dokumentasi Aplikasi TelIntern — PT. Telkom Indonesia (WITEL SUMSEL BABEL)" />
+      <div class="lightbox-caption mono">TelIntern · PT. Telkom Indonesia (WITEL SUMSEL BABEL) — Klik di mana saja untuk menutup</div>
+    </div>
+  </div>
+
   <div class="toast" id="live-toast" role="status" aria-live="polite">
     <span class="toast-dot" id="toast-dot"></span>
     <span id="toast-msg"></span>
@@ -2322,43 +2346,35 @@
         });
       });
 
-      /* ─── Project 01: TelIntern Interactive Security Pipeline & Biometric Scan ─── */
+      /* ─── Project 01: TelIntern Interactive Security Pipeline & Screenshot Lightbox ─── */
       const flowSteps = document.querySelectorAll('.flow-step');
       const telBullets = document.querySelectorAll('[data-telintern-bullet]');
-      const phoneMatchText = document.getElementById('phone-match-text');
-      const phoneMatchBg = document.getElementById('phone-match-bg');
-      const phoneGpsTitle = document.getElementById('phone-gps-title');
-      const phoneGpsSub = document.getElementById('phone-gps-sub');
-      const phoneQrTitle = document.getElementById('phone-qr-title');
-      const phoneQrSub = document.getElementById('phone-qr-sub');
+      const telStatus = document.getElementById('telintern-stage-status');
+      const telBadge = document.getElementById('telintern-stage-badge');
 
       const flowInfo = {
         '1': {
           toast: 'Step 1 · QR Scanner (@zxing/browser) memvalidasi token statis server',
-          match: 'QR DECODED · TOKEN VALID ✓',
-          gpsSub: '14m from Office · Acc 11m',
-          qrSub: 'STATIC_QR_TOKEN Matched · < 3s',
+          status: 'QR Scanner · @zxing/browser',
+          badge: 'Token Check < 3s',
           color: '#4285F4',
         },
         '2': {
-          toast: 'Step 2 · Haversine GPS Geofencing (radius ≤ 100m, Auto WFA Rabu)',
-          match: 'GEOFENCE PASS · 14m ≤ 100m ✓',
-          gpsSub: 'Haversine Lock · Acc 11m (WIB)',
-          qrSub: 'Check-In Verified · 08:02 WIB',
+          toast: 'Step 2 · Haversine GPS Geofencing (PT. Telkom WITEL SUMSEL BABEL)',
+          status: 'GPS Geofence · Haversine',
+          badge: 'Radius + Auto WFA',
           color: '#EA4335',
         },
         '3': {
           toast: 'Step 3 · On-Device 128-D Biometric Face Match (Euclidean < 0.52)',
-          match: 'FACE MATCH · d=0.31 < 0.52 ✓',
-          gpsSub: '14m from Office · Acc 11m',
-          qrSub: 'Raw Video Stays Local (Private)',
+          status: 'Face AI · 128-D On-Device',
+          badge: 'Euclidean < 0.52',
           color: '#FBBC04',
         },
         '4': {
           toast: 'Step 4 · Guarded Commit (JWT 8h, Bcrypt 10r, Unique 23505 & Audit Log)',
-          match: 'COMMITTED · AUDIT LOGGED ✓',
-          gpsSub: '14m from Office · Acc 11m',
-          qrSub: 'JWT RBAC + Unique 1/Day Pass',
+          status: 'JWT RBAC · Unique 23505',
+          badge: 'Audit Trail + PDF',
           color: '#34A853',
         },
       };
@@ -2369,10 +2385,10 @@
           const info = flowInfo[id];
           flowSteps.forEach((s) => s.classList.toggle('is-active', s === step));
           telBullets.forEach((b) => b.classList.toggle('is-focused', b.dataset.telinternBullet === id));
-          if (info && phoneMatchText) {
-            phoneMatchText.textContent = info.match;
-            phoneGpsSub.textContent = info.gpsSub;
-            phoneQrSub.textContent = info.qrSub;
+          if (info && telStatus && telBadge) {
+            telStatus.textContent = info.status;
+            telBadge.textContent = info.badge;
+            telBadge.style.color = info.color;
             showToast(info.toast, info.color);
           }
         };
@@ -2382,28 +2398,18 @@
         });
       });
 
-      const phoneSvg = document.getElementById('telintern-phone-svg');
-      let scanning = false;
-      if (phoneSvg) {
-        phoneSvg.addEventListener('click', () => {
-          if (scanning) return;
-          scanning = true;
-          phoneMatchBg.setAttribute('fill', '#1E3A8A');
-          phoneMatchText.setAttribute('fill', '#93C5FD');
-          phoneMatchText.textContent = 'SCANNING 68 LANDMARKS...';
-          setTimeout(() => {
-            const d = (0.24 + Math.random() * 0.14).toFixed(2);
-            const dist = Math.floor(8 + Math.random() * 14);
-            phoneMatchBg.setAttribute('fill', '#064E3B');
-            phoneMatchText.setAttribute('fill', '#6EE7B7');
-            phoneMatchText.textContent = 'FACE MATCH · d=' + d + ' < 0.52 ✓';
-            phoneGpsTitle.textContent = 'GPS Geofence Validated';
-            phoneGpsSub.textContent = dist + 'm from Office · Acc 11m';
-            phoneQrTitle.textContent = 'QR Token + JWT Guard Active';
-            phoneQrSub.textContent = 'Check-In Verified · ' + new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
-            showToast('Biometric Match OK (d=' + d + ') · Jarak kantor ' + dist + 'm', '#34A853');
-            scanning = false;
-          }, 620);
+      const phoneTrigger = document.getElementById('telintern-phone-trigger');
+      const lightbox = document.getElementById('telintern-lightbox');
+      if (phoneTrigger && lightbox) {
+        const openLightbox = () => lightbox.classList.add('is-open');
+        const closeLightbox = () => lightbox.classList.remove('is-open');
+        phoneTrigger.addEventListener('click', openLightbox);
+        phoneTrigger.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(); }
+        });
+        lightbox.addEventListener('click', closeLightbox);
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeLightbox();
         });
       }
 
